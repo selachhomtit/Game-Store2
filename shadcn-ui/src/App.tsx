@@ -3,6 +3,9 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Index from './pages/Index';
+import Categories from './pages/Categories';
+import Statistics from './pages/Statistics';
+import Favorites from './pages/Favorites';
 import NotFound from './pages/NotFound';
 
 const queryClient = new QueryClient();
@@ -14,6 +17,9 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/categories" element={<Categories />} />
+          <Route path="/statistics" element={<Statistics />} />
+          <Route path="/favorites" element={<Favorites />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

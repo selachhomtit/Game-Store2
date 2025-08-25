@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { ShoppingCart, ExternalLink, Plus, Minus, Trash2 } from 'lucide-react';
+import { ShoppingCart, ExternalLink, Plus, Minus, Trash2, Home, BarChart3, Heart, Grid3X3 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -174,11 +175,31 @@ export default function Index() {
       {/* Header */}
       <header className="sticky top-0 z-50 bg-black/80 backdrop-blur-md border-b border-purple-500/20">
         <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <div>
-            <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
-              GameHub
-            </h1>
-            <p className="text-gray-400 text-sm">Your Gaming Destination</p>
+          <div className="flex items-center gap-8">
+            <Link to="/" className="flex flex-col">
+              <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                GameHub
+              </h1>
+              <p className="text-gray-400 text-sm">Your Gaming Destination</p>
+            </Link>
+            <nav className="hidden md:flex items-center gap-6">
+              <Link to="/" className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+                <Home className="h-4 w-4" />
+                Home
+              </Link>
+              <Link to="/categories" className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+                <Grid3X3 className="h-4 w-4" />
+                Categories
+              </Link>
+              <Link to="/statistics" className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+                <BarChart3 className="h-4 w-4" />
+                Statistics
+              </Link>
+              <Link to="/favorites" className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors">
+                <Heart className="h-4 w-4" />
+                Favorites
+              </Link>
+            </nav>
           </div>
           
           <Sheet open={isCartOpen} onOpenChange={setIsCartOpen}>
